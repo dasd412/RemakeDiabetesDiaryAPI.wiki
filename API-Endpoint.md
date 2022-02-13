@@ -16,6 +16,10 @@
     + `GET "/chart-menu/chart/average" ` 
     + `GET "/chart-menu/chart/food-board/list" ` 
 
++ DiaryFormController
+    + `GET "/post" `
+    + `GET "/update-delete/{diaryId}" `
+    + `GET "/update-delete/404" ` [circular view path 해결용]
 
 + DiarySaveRestController (@depreciated)
     + `POST "api/diary/writer" `
