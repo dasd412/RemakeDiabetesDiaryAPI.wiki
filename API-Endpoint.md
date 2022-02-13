@@ -26,3 +26,11 @@
     + `GET "api/diary/owner/{writerId}/diet/{dietId}/food/{foodId}" `
     + `GET "api/diary/owner/{writerId}/diet/ge/{bloodSugar}/food/names" `
     + `GET "api/diary/owner/{writerId}/diet/ge/average/food/names" `
+
++ DiaryUpdateDeleteRestController(@depreciated)
+    + `PUT "api/diary/diabetes-diary" `
+    + `DELETE "api/diary/owner/{writerId}/diabetes-diary/{diaryId}" `
+    + `PUT "api/diary/diet" `
+    + `DELETE "api/diary/owner/{writerId}/diabetes-diary/{diaryId}/diet/{dietId}" `
+    + `PUT "api/diary/food" `
+    + `DELETE "api/diary/owner/{writerId}/diabetes-diary/{diaryId}/diet/{dietId}/food/{foodId}" `
