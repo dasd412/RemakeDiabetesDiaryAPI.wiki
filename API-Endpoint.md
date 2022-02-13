@@ -2,6 +2,13 @@
     + ` GET "/" ` -> 대문 화면
     + ` GET "" `  -> 대문 화면 
 
++ CalendarFormController
+    + `GET "/calendar" ` 
+
++ LoginController
+    + `GET "/login-form" `
+    + `GET "/join-form" `
+
 + DiarySaveRestController (@depreciated)
     + `POST "api/diary/writer" `
     + `POST "api/diary/diabetes-diary" `
