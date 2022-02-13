@@ -1,3 +1,4 @@
+## Controller
 + IndexController
     + ` GET "/" ` -> 대문 화면
     + ` GET "" `  -> 대문 화면 
@@ -20,6 +21,23 @@
     + `GET "/post" `
     + `GET "/update-delete/{diaryId}" `
     + `GET "/update-delete/404" ` [circular view path 해결용]
+
+
+
+***
+## REST Controller
+
++ LoginRestController
+    + `POST "/signup/user" ` 
+
++ SecurityDiaryRestController
+    + `POST "/api/diary/user/diabetes-diary" `
+    + `PUT "/api/diary/user/diabetes-diary" `
+    + `DELETE "/api/diary/user/diabetes-diary/{diaryId}" `
+    + `GET "/api/diary/user/diabetes-diary/list" `
+
+***
+## 학습용
 
 + DiarySaveRestController (@depreciated)
     + `POST "api/diary/writer" `
