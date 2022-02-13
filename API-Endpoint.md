@@ -2,12 +2,20 @@
     + ` GET "/" ` -> 대문 화면
     + ` GET "" `  -> 대문 화면 
 
-+ CalendarFormController
-    + `GET "/calendar" ` 
-
 + LoginController
     + `GET "/login-form" `
     + `GET "/join-form" `
+
++ CalendarFormController
+    + `GET "/calendar" ` 
+
++ ChartFormController
+    + `GET "/chart-menu" ` 
+    + `GET "/chart-menu/chart/fasting-plasma-glucose" ` 
+    + `GET "/chart-menu/chart/blood-sugar" ` 
+    + `GET "/chart-menu/chart/average" ` 
+    + `GET "/chart-menu/chart/food-board/list" ` 
+
 
 + DiarySaveRestController (@depreciated)
     + `POST "api/diary/writer" `
