@@ -36,6 +36,14 @@
     + `DELETE "/api/diary/user/diabetes-diary/{diaryId}" `
     + `GET "/api/diary/user/diabetes-diary/list" `
 
++ SecurityChartRestController
+    + `GET "/chart-menu/fasting-plasma-glucose/all" ` 
+    + `GET "/chart-menu/fasting-plasma-glucose/between" ` 
+    + `GET "/chart-menu/blood-sugar/all" ` 
+    + `GET "/chart-menu/blood-sugar/between" ` 
+    + `GET "/chart-menu/average/all" ` 
+   + `GET "/chart-menu/average/between" `
+ 
 ***
 ## 학습용
 
