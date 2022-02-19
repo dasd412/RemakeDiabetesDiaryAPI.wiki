@@ -11,6 +11,7 @@
     + MySql 연동 완료
     + 삽입 연산 최적화 수행
     + 음식 엔티티에 수량 단위 추가 [요구사항 반영]
+    + 중복 QueryDSL 코드 BooleanBuilder로 리팩토링. [BooleanBuider를 활용한 동적 쿼리 생성]
 
 
 + 스프링 시큐리티
