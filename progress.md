@@ -43,6 +43,7 @@
     + 사이트에 https 적용
     + oauth 로그인 리디렉션 url 변경 (크롬 브라우저 등에서 피싱 사이트 의심 발생. 조치 필요.)
     + travis ci 와 code deploy 를 활용하여 배포 자동화 [master branch 푸시하면 자동 배포됨.]
+    + travis ci trial plan 만료로 인해 github actions로 바꾸었다. 
 
 
 + 문서화
