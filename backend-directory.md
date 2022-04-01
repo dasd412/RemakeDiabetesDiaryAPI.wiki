@@ -1,26 +1,26 @@
- [2022-02-19 기준]
+ [2022-04-1 기준]
 
 ```
-|   Application.java [어플리케이션 진입점]
+|   Application.java
 |
-+---config [@Configuration 클래스]
++---config
 |   |   QueryDSLConfiguration.java
 |   |   SecurityConfig.java
 |   |   WebMvcConfig.java
 |   |
-|   \---security [스프링 시큐리티]
+|   \---security
 |       |   AuthenticationExceptionJudge.java
 |       |   ByCryptConfig.java
 |       |   LoginFailHandler.java
 |       |
-|       +---auth [form login 방식에 쓰임]
+|       +---auth
 |       |       PrincipalDetails.java
 |       |       PrincipalDetailsService.java
 |       |
-|       \---oauth [OAuth login 방식에 쓰임]
+|       \---oauth
 |           |   PrincipalOAuth2UserService.java
 |           |
-|           \---provider [OAuth 제공 회사 정보]
+|           \---provider
 |                   FaceBookUserInfo.java
 |                   GitHubUserInfo.java
 |                   GoogleUserInfo.java
@@ -28,26 +28,33 @@
 |                   OAuth2UserInfoFactory.java
 |
 +---controller
-|   |   ApiError.java [rest 요청 중 예외 발생 시 wrapping]
+|   |   ApiError.java
 |   |   ApiResult.java
-|   |   GlobalControllerAdvice.java [컨트롤러들에 공통 세션 정보 담아주는 어드바이스]
-|   |   GlobalExceptionHandler.java  [예외 발생 시 에러 페이지 보여주는 어드바이스]
-|   |   LayoutAdvice.java [Mustache Layout 적용 어드바이스]
+|   |   GlobalControllerAdvice.java
+|   |   GlobalExceptionHandler.java
+|   |   LayoutAdvice.java
+|   |   PropertiesProfileController.java
 |   |
 |   +---exception
 |   |       DuplicateEmailException.java
 |   |       DuplicateException.java
 |   |       DuplicateUserNameException.java
+|   |       OAuthChangePasswordException.java
+|   |       OAuthFindInfoException.java
+|   |       OAuthFindUsernameException.java
+|   |       PasswordConfirmException.java
+|   |       PasswordNotMatchException.java
 |   |
-|   +---index [대문 뷰]
+|   +---index
 |   |       IndexController.java
 |   |
-|   +---security [Security 적용 이후 사용되는 패키지.]
-|   |   |   FoodListSize.java [일지 작성 시 최대 음식 저장 개수를 나타냄.]
+|   +---security
+|   |   |   FoodListSize.java
 |   |   |   LoginController.java
 |   |   |   LoginRestController.java
+|   |   |   PasswordSize.java
 |   |   |
-|   |   +---domain_rest [Security가 적용된 @RestController]
+|   |   +---domain_rest
 |   |   |   |   SecurityChartRestController.java
 |   |   |   |   SecurityDiaryRestController.java
 |   |   |   |
@@ -70,20 +77,37 @@
 |   |   |               SecurityFoodDTO.java
 |   |   |               SecurityFoodForUpdateDTO.java
 |   |   |
-|   |   +---domain_view [Security가 적용된 @Controller]
+|   |   +---domain_view
 |   |   |   |   CalendarFormController.java
 |   |   |   |   ChartFormController.java
 |   |   |   |   DiaryFormController.java
-|   |   |   |   FoodPageMaker.java [페이지 번호 출력 처리]
-|   |   |   |   FoodPageVO.java [음식 게시판 검색 조건]
+|   |   |   |   FoodPageMaker.java
+|   |   |   |   FoodPageVO.java
+|   |   |   |   ProfileController.java
 |   |   |   |
 |   |   |   \---dto
 |   |   |           PostForUpdateDTO.java
+|   |   |           ProfileResponseDTO.java
 |   |   |
-|   |   \---writer
-|   |           UserJoinRequestDTO.java [회원 가입 요청]
+|   |   +---info
+|   |   |   |   FindInfoRestController.java
+|   |   |   |
+|   |   |   \---dto
+|   |   |           TempPasswordDTO.java
+|   |   |
+|   |   +---join
+|   |   |       UserJoinRequestDTO.java
+|   |   |
+|   |   \---profile
+|   |       |   ProfileRestController.java
+|   |       |
+|   |       \---dto
+|   |               PasswordUpdateRequestDTO.java
+|   |               ProfileUpdateRequestDTO.java
+|   |               ProfileUpdateResponseDTO.java
+|   |               WithdrawalResponseDTO.java
 |   |
-|   \---without_security [Security 적용 이전에 사용되었던 패키지. @depreciated]
+|   \---without_security
 |       |   DiaryFindRestController.java
 |       |   DiarySaveRestController.java
 |       |   DiaryUpdateDeleteRestController.java
@@ -123,54 +147,62 @@
 |                   WriterJoinRequestDTO.java
 |                   WriterJoinResponseDTO.java
 |
-+---domain [JPA Entity 관련]
++---domain
 |   \---diary
-|       |   BulkDeleteHelper.java [Bulk delete 전용 클래스]
-|       |   EntityId.java [Entity id wrapper]
-|       |   InequalitySign.java ['부등호'를 나타내는 Enum]
-|       |   PredicateMaker.java [Querydsl predicate 제작 전용 클래스]
+|       |   BulkDeleteHelper.java
+|       |   EntityId.java
+|       |   InequalitySign.java
+|       |   PredicateMaker.java
 |       |
 |       +---diabetesDiary
 |       |       DiabetesDiary.java
-|       |       DiabetesDiaryId.java [복합키 클래스]
+|       |       DiabetesDiaryId.java
 |       |       DiaryRepository.java
 |       |       DiaryRepositoryCustom.java
 |       |       DiaryRepositoryImpl.java
 |       |
 |       +---diet
 |       |       Diet.java
-|       |       DietId.java [복합키 클래스]
+|       |       DietId.java
 |       |       DietRepository.java
 |       |       DietRepositoryCustom.java
 |       |       DietRepositoryImpl.java
-|       |       EatTime.java [식사 시간 Enum]
+|       |       EatTime.java
 |       |
 |       +---food
-|       |       AmountUnit.java [수량 단위 Enum]
-|       |       Food.java [복합키 클래스]
+|       |       AmountUnit.java
+|       |       Food.java
 |       |       FoodId.java
 |       |       FoodRepository.java
 |       |       FoodRepositoryCustom.java
 |       |       FoodRepositoryImpl.java
 |       |
+|       +---profile
+|       |       DiabetesPhase.java
+|       |       Profile.java
+|       |       ProfileRepository.java
+|       |
 |       \---writer
-|               Role.java [인증 권한 enum]
-|               Writer.java [복합키 클래스]
+|               Role.java
+|               Writer.java
 |               WriterRepository.java
 |               WriterRepositoryCustom.java
 |               WriterRepositoryImpl.java
 |
 +---service
 |   +---domain
-|   |       FindDiaryService.java [조회 로직 담당 서비스]
-|   |       SaveDiaryService.java [저장 로직 담당 서비스]
-|   |       UpdateDeleteDiaryService.java [수정 및 삭제 로직 담당 서비스]
+|   |       FindDiaryService.java
+|   |       SaveDiaryService.java
+|   |       UpdateDeleteDiaryService.java
 |   |
 |   \---security
-|           WriterService.java [회원 가입 서비스]
+|           EmailService.java
+|           FindInfoService.java
+|           WriterService.java
 |
-\---util [static utility classes]
-        DateStringConverter.java [ JSON 문자열 ->LocalDateTime 변환 유틸]
-        DateStringJoiner.java [연도,월,일,시,분,초 문자열 -> 합침 ->  LocalDateTime 변환 유틸]
+\---util
+        DateStringConverter.java
+        DateStringJoiner.java
+        RegexChecker.java
 ```
 참고로 위 트리는 cmd에서 tree /f /a 명령어를 입력하면 얻을 수 있다.
